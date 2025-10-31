@@ -1,0 +1,23 @@
+services:
+  ollama:
+    build: .
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # For Nvidia GPU support, uncomment the following:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    # For AMD GPU support, uncomment the following and change image to ollama/ollama:rocm:
+    # devices:
+    #   - /dev/kfd
+    #   - /dev/dri
+
+volumes:
+  ollama_data:
